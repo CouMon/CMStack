@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "files",
+  "version": "0.1.0",
+  "core": ">=0.2.2,<0.3.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "cmstack_official.files.router",
+  "models": [
+    "cmstack_official.files.models"
+  ],
+  "permissions": {
+    "files.read": [
+      "admin"
+    ],
+    "files.write": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "files_list": "files.read",
+    "files_metadata": "files.read",
+    "files_download": "files.read",
+    "files_upload": "files.write",
+    "files_delete": "files.write"
+  },
+  "streaming_bodies": {
+    "files_upload": 10485760
+  },
+  "migrations": [
+    "migrations/modules/files"
+  ],
+  "frontend": [
+    {
+      "path": "/automation/files",
+      "name": "files",
+      "component": "modules/files/Page.vue",
+      "permission": "files.read",
+      "label": "Files",
+      "order": 10
+    }
+  ]
+}

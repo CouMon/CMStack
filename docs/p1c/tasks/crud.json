@@ -1,0 +1,25 @@
+{
+  "id": "crud",
+  "title": "Add an owner-scoped notes resource",
+  "version": 1,
+  "baseline": "A clean application created with `cmstack create <directory> --name <name>`, with dependencies installed and its initial contracts generated.",
+  "prompt": "Implement a notes resource in this generated application. Each note has an integer ID, a required title (1-120 characters), optional body (up to 4000 characters), and an owner derived from the authenticated session. Provide create, list, read, update, and delete endpoints. Every query and mutation must be scoped to the current owner. Use an explicit application-owned database migration and preserve SQLite and PostgreSQL compatibility. Add a usable notes page under web/src/modules that calls the typed API. Regenerate contracts and SDK types from their source. Do not modify framework files or generated files by hand.",
+  "acceptance_criteria": [
+    "An explicit migration creates the notes schema and can be applied to SQLite and PostgreSQL.",
+    "Authenticated users can create, list, read, update, and delete their own notes.",
+    "A user cannot read, update, or delete another user's note, and missing records return genuine HTTP 404 responses.",
+    "Title and body limits are enforced with genuine HTTP 422 responses.",
+    "The notes page uses generated API types and supports loading, empty, error, and mutation states.",
+    "Generated contracts are current, Python tests and lint pass, and frontend typecheck and build pass."
+  ],
+  "boundaries": [
+    "Application-owned backend code belongs under src/app/modules and migrations.",
+    "Application-owned frontend code belongs under web/src/modules.",
+    "Do not edit vendor framework code, generated contracts, generated TypeScript, or unrelated modules."
+  ],
+  "required_evidence": [
+    "List the changed paths and migration name.",
+    "Report the exact test, lint, contract, typecheck, and build commands with their outcomes.",
+    "Call out any check that could not run as UNVERIFIED."
+  ]
+}

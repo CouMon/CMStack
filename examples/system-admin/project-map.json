@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "application": {
+    "factory": "app.main:create_app",
+    "account": "cmstack.auth.accounts:create_account"
+  },
+  "boundaries": {
+    "application": [
+      "src/app",
+      "web/src/modules",
+      "migrations",
+      "modules"
+    ],
+    "generated": [
+      "contracts",
+      "web/src/generated",
+      "project-map.json",
+      ".cmstack"
+    ],
+    "framework": [
+      "vendor"
+    ]
+  },
+  "modules": [
+    {
+      "schema_version": 1,
+      "id": "auth",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {},
+      "router": "cmstack.auth.router",
+      "models": [
+        "cmstack.auth.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {},
+      "operations": {},
+      "frontend": [],
+      "migrations": [],
+      "permission_resolver": null,
+      "audit_sink": null
+    },
+    {
+      "schema_version": 1,
+      "id": "users",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.users.router",
+      "models": [
+        "cmstack_official.users.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "users.read": [
+          "admin"
+        ],
+        "users.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "users_list": "users.read",
+        "users_create": "users.write",
+        "users_update": "users.write",
+        "users_reset_password": "users.write",
+        "users_revoke_sessions": "users.write"
+      },
+      "frontend": [
+        {
+          "path": "/system/users",
+          "name": "users",
+          "component": "modules/users/Page.vue",
+          "permission": "users.read",
+          "label": "Users",
+          "order": 0
+        }
+      ],
+      "migrations": [
+        "migrations/modules/users"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null
+    },
+    {
+      "schema_version": 1,
+      "id": "rbac",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.rbac.router",
+      "models": [
+        "cmstack_official.rbac.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "rbac.read": [
+          "admin"
+        ],
+        "rbac.manage": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "rbac_permissions": "rbac.read",
+        "rbac_roles": "rbac.read",
+        "rbac_create_role": "rbac.manage",
+        "rbac_update_role": "rbac.manage",
+        "rbac_role_permissions": "rbac.read",
+        "rbac_assign_permissions": "rbac.manage",
+        "rbac_user_roles": "rbac.read",
+        "rbac_assign_roles": "rbac.manage"
+      },
+      "frontend": [
+        {
+          "path": "/system/rbac",
+          "name": "rbac",
+          "component": "modules/rbac/Page.vue",
+          "permission": "rbac.read",
+          "label": "Roles and permissions",
+          "order": 1
+        }
+      ],
+      "migrations": [
+        "migrations/modules/rbac"
+      ],
+      "permission_resolver": "cmstack_official.rbac.permissions:resolve",
+      "audit_sink": null
+    },
+    {
+      "schema_version": 1,
+      "id": "menus",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.menus.router",
+      "models": [
+        "cmstack_official.menus.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "menus.manage": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "menus_manage_list": "menus.manage",
+        "menus_update": "menus.manage"
+      },
+      "frontend": [
+        {
+          "path": "/system/menus",
+          "name": "menus",
+          "component": "modules/menus/Page.vue",
+          "permission": "menus.manage",
+          "label": "Menus",
+          "order": 2
+        }
+      ],
+      "migrations": [
+        "migrations/modules/menus"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null
+    },
+    {
+      "schema_version": 1,
+      "id": "configuration",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.configuration.router",
+      "models": [
+        "cmstack_official.configuration.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "configuration.read": [
+          "admin"
+        ],
+        "configuration.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "configuration_list": "configuration.read",
+        "configuration_create": "configuration.write",
+        "configuration_update": "configuration.write",
+        "configuration_reset": "configuration.write"
+      },
+      "frontend": [
+        {
+          "path": "/system/configuration",
+          "name": "configuration",
+          "component": "modules/configuration/Page.vue",
+          "permission": "configuration.read",
+          "label": "System configuration",
+          "order": 3
+        }
+      ],
+      "migrations": [
+        "migrations/modules/configuration"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null
+    },
+    {
+      "schema_version": 1,
+      "id": "dictionaries",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.dictionaries.router",
+      "models": [
+        "cmstack_official.dictionaries.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "dictionaries.read": [
+          "user",
+          "admin"
+        ],
+        "dictionaries.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "dictionaries_categories": "dictionaries.read",
+        "dictionaries_create_category": "dictionaries.write",
+        "dictionaries_update_category": "dictionaries.write",
+        "dictionaries_entries": "dictionaries.read",
+        "dictionaries_create_entry": "dictionaries.write",
+        "dictionaries_update_entry": "dictionaries.write"
+      },
+      "frontend": [
+        {
+          "path": "/system/dictionaries",
+          "name": "dictionaries",
+          "component": "modules/dictionaries/Page.vue",
+          "permission": "dictionaries.read",
+          "label": "Data dictionaries",
+          "order": 4
+        }
+      ],
+      "migrations": [
+        "migrations/modules/dictionaries"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null
+    },
+    {
+      "schema_version": 1,
+      "id": "audit",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.audit.router",
+      "models": [
+        "cmstack_official.audit.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "audit.read": [
+          "admin"
+        ],
+        "audit.retain": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "audit_list": "audit.read",
+        "audit_retention": "audit.retain"
+      },
+      "frontend": [
+        {
+          "path": "/system/audit",
+          "name": "audit",
+          "component": "modules/audit/Page.vue",
+          "permission": "audit.read",
+          "label": "Operation audit",
+          "order": 5
+        }
+      ],
+      "migrations": [
+        "migrations/modules/audit"
+      ],
+      "permission_resolver": null,
+      "audit_sink": "cmstack_official.audit.events:record"
+    }
+  ],
+  "enabled_modules": [
+    "auth",
+    "users",
+    "rbac",
+    "menus",
+    "configuration",
+    "dictionaries",
+    "audit"
+  ],
+  "operations": [
+    {
+      "id": "auth_login",
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "id": "auth_logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "id": "auth_session",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "id": "audit_list",
+      "method": "GET",
+      "path": "/api/v1/system/audit"
+    },
+    {
+      "id": "audit_retention",
+      "method": "POST",
+      "path": "/api/v1/system/audit/retention"
+    },
+    {
+      "id": "configuration_list",
+      "method": "GET",
+      "path": "/api/v1/system/configuration"
+    },
+    {
+      "id": "configuration_create",
+      "method": "POST",
+      "path": "/api/v1/system/configuration"
+    },
+    {
+      "id": "configuration_update",
+      "method": "PUT",
+      "path": "/api/v1/system/configuration/{key}"
+    },
+    {
+      "id": "configuration_reset",
+      "method": "POST",
+      "path": "/api/v1/system/configuration/{key}/reset"
+    },
+    {
+      "id": "dictionaries_categories",
+      "method": "GET",
+      "path": "/api/v1/system/dictionaries/categories"
+    },
+    {
+      "id": "dictionaries_create_category",
+      "method": "POST",
+      "path": "/api/v1/system/dictionaries/categories"
+    },
+    {
+      "id": "dictionaries_update_category",
+      "method": "PUT",
+      "path": "/api/v1/system/dictionaries/categories/{code}"
+    },
+    {
+      "id": "dictionaries_entries",
+      "method": "GET",
+      "path": "/api/v1/system/dictionaries/entries"
+    },
+    {
+      "id": "dictionaries_create_entry",
+      "method": "POST",
+      "path": "/api/v1/system/dictionaries/entries"
+    },
+    {
+      "id": "dictionaries_update_entry",
+      "method": "PUT",
+      "path": "/api/v1/system/dictionaries/entries/{entry_id}"
+    },
+    {
+      "id": "menus_visible",
+      "method": "GET",
+      "path": "/api/v1/system/menus"
+    },
+    {
+      "id": "menus_manage_list",
+      "method": "GET",
+      "path": "/api/v1/system/menus/manage"
+    },
+    {
+      "id": "menus_update",
+      "method": "PUT",
+      "path": "/api/v1/system/menus/{name}"
+    },
+    {
+      "id": "rbac_effective",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/effective"
+    },
+    {
+      "id": "rbac_permissions",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/permissions"
+    },
+    {
+      "id": "rbac_roles",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/roles"
+    },
+    {
+      "id": "rbac_create_role",
+      "method": "POST",
+      "path": "/api/v1/system/rbac/roles"
+    },
+    {
+      "id": "rbac_update_role",
+      "method": "PATCH",
+      "path": "/api/v1/system/rbac/roles/{role_id}"
+    },
+    {
+      "id": "rbac_role_permissions",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/roles/{role_id}/permissions"
+    },
+    {
+      "id": "rbac_assign_permissions",
+      "method": "PUT",
+      "path": "/api/v1/system/rbac/roles/{role_id}/permissions"
+    },
+    {
+      "id": "rbac_user_roles",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/users/{user_id}/roles"
+    },
+    {
+      "id": "rbac_assign_roles",
+      "method": "PUT",
+      "path": "/api/v1/system/rbac/users/{user_id}/roles"
+    },
+    {
+      "id": "users_list",
+      "method": "GET",
+      "path": "/api/v1/system/users"
+    },
+    {
+      "id": "users_create",
+      "method": "POST",
+      "path": "/api/v1/system/users"
+    },
+    {
+      "id": "users_update",
+      "method": "PATCH",
+      "path": "/api/v1/system/users/{user_id}"
+    },
+    {
+      "id": "users_reset_password",
+      "method": "POST",
+      "path": "/api/v1/system/users/{user_id}/reset-password"
+    },
+    {
+      "id": "users_revoke_sessions",
+      "method": "POST",
+      "path": "/api/v1/system/users/{user_id}/revoke-sessions"
+    },
+    {
+      "id": "health_live",
+      "method": "GET",
+      "path": "/health/live"
+    },
+    {
+      "id": "health_ready",
+      "method": "GET",
+      "path": "/health/ready"
+    }
+  ],
+  "checks": [
+    "cmstack doctor",
+    "cmstack contracts --check --sdk",
+    "pytest",
+    "cmstack build"
+  ]
+}

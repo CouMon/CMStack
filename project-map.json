@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "application": {
+    "factory": "reference.main:create_app",
+    "seed": "reference.seed:seed_data",
+    "account": "reference.accounts:create_account"
+  },
+  "boundaries": {
+    "framework": [
+      "packages/cmstack",
+      "packages/cmvue",
+      "packages/sdk"
+    ],
+    "application": [
+      "apps/reference/api",
+      "apps/reference/web/src/pages"
+    ],
+    "generated": [
+      "contracts/openapi.json",
+      "apps/reference/web/src/generated"
+    ],
+    "design": [
+      "apps/reference/design"
+    ],
+    "external_design_read_only": [
+      "docs/p0-b-cmvue-design"
+    ]
+  },
+  "modules": [
+    {
+      "schema_version": 1,
+      "id": "auth",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {},
+      "router": "cmstack.auth.router",
+      "models": [
+        "cmstack.auth.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {},
+      "operations": {},
+      "frontend": [],
+      "migrations": [],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "items",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "reference.items",
+      "models": [
+        "reference.item_models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {},
+      "operations": {},
+      "frontend": [
+        {
+          "path": "/",
+          "name": "workspace",
+          "component": "pages/Workspace.vue",
+          "permission": null,
+          "label": null,
+          "order": 0
+        }
+      ],
+      "migrations": [],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    }
+  ],
+  "enabled_modules": [
+    "auth",
+    "items"
+  ],
+  "operations": [
+    {
+      "id": "auth_login",
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "id": "auth_logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "id": "auth_session",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "id": "items_list",
+      "method": "GET",
+      "path": "/api/v1/items"
+    },
+    {
+      "id": "items_create",
+      "method": "POST",
+      "path": "/api/v1/items"
+    },
+    {
+      "id": "items_delete",
+      "method": "DELETE",
+      "path": "/api/v1/items/{item_id}"
+    },
+    {
+      "id": "items_get",
+      "method": "GET",
+      "path": "/api/v1/items/{item_id}"
+    },
+    {
+      "id": "items_update",
+      "method": "PATCH",
+      "path": "/api/v1/items/{item_id}"
+    },
+    {
+      "id": "health_live",
+      "method": "GET",
+      "path": "/health/live"
+    },
+    {
+      "id": "health_ready",
+      "method": "GET",
+      "path": "/health/ready"
+    }
+  ],
+  "checks": [
+    "cmstack doctor",
+    "cmstack contracts --check --sdk",
+    "pytest",
+    "cmstack build"
+  ]
+}

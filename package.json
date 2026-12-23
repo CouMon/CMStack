@@ -1,0 +1,21 @@
+{
+  "name": "cmstack-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "build": "node tools/build-tokens.mjs && pnpm --filter @cmstack/reference-web build && node tools/bundle-budget.mjs",
+    "typecheck": "pnpm --filter @cmstack/reference-web typecheck",
+    "sdk": "openapi-typescript contracts/openapi.json -o apps/reference/web/src/generated/schema.d.ts",
+    "test:e2e": "playwright test",
+    "test": "pnpm typecheck && pnpm build && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.55.0",
+    "openapi-typescript": "7.13.0",
+    "prettier": "^3.10.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,9 @@
+docs/p0-b-cmvue-design/**
+**/generated/**
+contracts/**
+reports/**
+.local/**
+.tools/**
+.venv/**
+**/dist/**
+pnpm-lock.yaml

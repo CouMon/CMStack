@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "invoices",
+  "version": "1.0.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "app.modules.invoices.router",
+  "models": [
+    "app.modules.invoices.models"
+  ],
+  "permissions": {
+    "invoices.read": [
+      "user",
+      "admin"
+    ],
+    "invoices.write": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "invoices_list": "invoices.read",
+    "invoices_get": "invoices.read",
+    "invoices_create": "invoices.write",
+    "invoices_update": "invoices.write",
+    "invoices_delete": "invoices.write"
+  },
+  "frontend": [
+    {
+      "path": "/invoices",
+      "name": "invoices",
+      "component": "modules/invoices/InvoicesView.vue",
+      "permission": "invoices.read",
+      "label": "Invoices"
+    }
+  ],
+  "migrations": [
+    "src/app/modules/invoices/migrations"
+  ]
+}

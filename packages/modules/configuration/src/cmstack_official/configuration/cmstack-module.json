@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "configuration",
+    "version": "0.1.0",
+    "core": ">=0.2.1,<0.3.0",
+    "requires": {
+      "auth": "^1.0.0"
+    },
+    "router": "cmstack_official.configuration.router",
+    "models": [
+      "cmstack_official.configuration.models"
+    ],
+    "permissions": {
+      "configuration.read": [
+        "admin"
+      ],
+      "configuration.write": [
+        "admin"
+      ]
+    },
+    "operations": {
+      "configuration_list": "configuration.read",
+      "configuration_create": "configuration.write",
+      "configuration_update": "configuration.write",
+      "configuration_reset": "configuration.write"
+    },
+    "migrations": [
+      "migrations/modules/configuration"
+    ],
+    "frontend": [
+      {
+        "path": "/system/configuration",
+        "name": "configuration",
+        "component": "modules/configuration/Page.vue",
+        "permission": "configuration.read",
+        "label": "System configuration",
+        "order": 3
+      }
+    ]
+  },
+  "files": {
+    "migrations/modules/configuration/p1a_configuration_001.py": "assets/migrations/p1a_configuration_001.py",
+    "web/src/modules/configuration/Page.vue": "assets/Page.vue"
+  }
+}

@@ -1,0 +1,74 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: var(--cm-font-body, system-ui, sans-serif);
+  color: var(--cm-text-primary, CanvasText);
+  background: var(--cm-bg-canvas, Canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 20rem;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cm-bg-canvas, Canvas);
+  color: var(--cm-text-primary, CanvasText);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--cm-accent-brand, LinkText);
+  text-underline-offset: 0.18em;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--cm-focus, Highlight);
+  outline-offset: 2px;
+}
+
+.invoice-shell {
+  min-height: 100vh;
+}
+
+.invoice-shell .cm-app-shell__main {
+  min-width: 0;
+}
+
+.invoice-shell .cm-topbar__actions {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.invoice-shell .cm-app-shell__content {
+  display: grid;
+  align-content: start;
+  gap: var(--cm-space-4, 1rem);
+  min-width: 0;
+}
+
+.invoice-shell .cm-sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.invoice-shell .cm-sidebar__footer {
+  padding: var(--cm-space-4, 1rem);
+}
+
+@media (max-width: 48rem) {
+  body {
+    min-width: 18rem;
+  }
+}

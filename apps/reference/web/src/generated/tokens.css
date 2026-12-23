@@ -1,0 +1,14 @@
+/* Generated from reference baseline-tokens.json; do not edit. */
+:root {
+  --cm-background: #f5f6f7;
+  --cm-surface: #ffffff;
+  --cm-text: #20262d;
+  --cm-muted: #505b66;
+  --cm-border: #a9b2bc;
+  --cm-accent: #24588a;
+  --cm-on-accent: #ffffff;
+  --cm-danger: #a11b28;
+  --cm-focus: #1567aa;
+  --cm-radius: 6px;
+  --cm-control-height: 44px;
+}

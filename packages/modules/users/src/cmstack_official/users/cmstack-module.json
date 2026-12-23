@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "users",
+    "version": "0.1.0",
+    "core": ">=0.2.1,<0.3.0",
+    "requires": {
+      "auth": "^1.0.0"
+    },
+    "router": "cmstack_official.users.router",
+    "models": [
+      "cmstack_official.users.models"
+    ],
+    "permissions": {
+      "users.read": [
+        "admin"
+      ],
+      "users.write": [
+        "admin"
+      ]
+    },
+    "operations": {
+      "users_list": "users.read",
+      "users_create": "users.write",
+      "users_update": "users.write",
+      "users_reset_password": "users.write",
+      "users_revoke_sessions": "users.write"
+    },
+    "migrations": [
+      "migrations/modules/users"
+    ],
+    "frontend": [
+      {
+        "path": "/system/users",
+        "name": "users",
+        "component": "modules/users/Page.vue",
+        "permission": "users.read",
+        "label": "Users",
+        "order": 0
+      }
+    ]
+  },
+  "files": {
+    "migrations/modules/users/p1a_users_001.py": "assets/migrations/p1a_users_001.py",
+    "web/src/modules/users/Page.vue": "assets/Page.vue"
+  }
+}

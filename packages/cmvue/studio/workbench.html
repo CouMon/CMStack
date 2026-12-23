@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>CMStudio · Developer Workbench</title>
+    <link rel="stylesheet" href="/__cmstudio/proposal/tokens.css">
+    <link rel="stylesheet" href="/__cmstudio/proposal/base.css">
+    <link rel="stylesheet" href="/__cmstudio/proposal/studio.css">
+    <link rel="stylesheet" href="/__cmstudio/workbench.css">
+  </head>
+  <body>
+    <main class="cmstudio" id="cmstudio-app" data-testid="studio-route-workbench">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">CS</span><div><strong>CMStudio</strong><small>本地开发工作台 · 源码写回受 Change Guard 保护</small></div></div>
+        <div class="toolbar">
+          <label class="source-select">Vue 源码<select data-testid="source-picker" aria-label="选择 Vue 源码"></select></label>
+          <label class="route-input">画布路由<input data-testid="preview-route" value="/" aria-label="Vite 应用预览路由"></label>
+          <button class="primary" data-action="load">加载源码</button>
+          <button data-action="refresh" title="刷新嵌入式 Vite 应用">刷新画布</button>
+          <span class="approval-badge">视觉验收 UNVERIFIED</span>
+        </div>
+      </header>
+
+      <section class="axes" aria-label="实时预览设置">
+        <div class="axis-group" aria-label="主题">
+          <span>主题</span>
+          <select data-axis="theme" aria-label="六套视觉主题">
+            <option value="minimal">Minimal</option><option value="studio" selected>Studio</option><option value="enterprise">Enterprise</option>
+            <option value="finance">Finance</option><option value="future">Future</option><option value="developer">Developer</option>
+          </select>
+          <select data-axis="mode" aria-label="深浅模式"><option value="light">浅色</option><option value="dark" selected>深色</option></select>
+        </div>
+        <div class="axis-group" aria-label="密度">
+          <span>密度</span><select data-axis="density"><option value="spacious">宽松</option><option value="comfortable" selected>舒适</option><option value="compact">紧凑</option></select>
+        </div>
+        <div class="axis-group" aria-label="布局">
+          <span>布局</span><select data-axis="layout"><option value="sidebar">侧栏</option><option value="topbar">顶栏</option><option value="rail">导航轨</option><option value="workspace">工作区</option><option value="focus">专注</option></select>
+        </div>
+        <div class="axis-group" aria-label="画布尺寸">
+          <span>设备</span><select data-axis="device"><option value="desktop">PC</option><option value="tablet">平板</option><option value="mobile">手机</option></select>
+        </div>
+        <span class="connection" data-testid="connection-state">等待加载</span>
+      </section>
+
+      <section class="work-area">
+        <aside class="panel tree-panel">
+          <header><strong>源码与组件树</strong><span data-testid="node-count">0</span></header>
+          <div class="tree-tools">
+            <button data-action="locate">重新定位</button>
+            <button data-action="export-context" title="导出当前选择的 AI 开发上下文">导出 AI 上下文</button>
+          </div>
+          <nav class="tree" data-testid="component-tree" aria-label="Vue 组件树"></nav>
+          <div class="panel-note">树节点与画布通过 Vue SFC 源码标记双向同步。</div>
+        </aside>
+
+        <section class="panel stage-panel" aria-label="嵌入式 Vue 应用画布">
+          <header><strong>真实 Vite 应用</strong><span class="live-pill">HMR</span><button data-action="refresh">重新载入</button></header>
+          <div class="canvas-shell" data-testid="canvas-shell">
+            <iframe id="cmstudio-canvas" title="真实 Vue 应用开发画布" src="/" loading="eager"></iframe>
+          </div>
+          <div class="stage-foot"><span data-testid="selection-status">未选择组件</span><span data-testid="source-location">—</span></div>
+        </section>
+
+        <aside class="panel inspector-panel">
+          <header><strong>检查器</strong><span data-testid="selected-tag">未选择</span></header>
+          <nav class="tabs" aria-label="检查器面板">
+            <button class="active" data-tab="props">属性</button><button data-tab="layout">布局</button>
+            <button data-tab="style">样式</button><button data-tab="tokens">Tokens</button>
+            <button data-tab="code">Diff</button><button data-tab="versions">版本</button>
+          </nav>
+          <div class="inspector-content" data-testid="inspector"></div>
+        </aside>
+      </section>
+
+      <section class="panel diff-panel">
+        <header><strong>源码 Diff 与工作区状态</strong><span data-testid="diff-status">没有待应用的源码修改</span>
+          <button class="primary" data-action="apply" disabled>确认并写入源码</button></header>
+        <pre data-testid="diff" aria-label="真实源码 Diff">选择元素并提交属性修改后，这里会显示 Editor Engine 生成的统一 Diff。</pre>
+      </section>
+      <footer><span data-testid="status" role="status" aria-live="polite">正在连接本地 Editor Engine…</span>
+        <span>源码修改需审阅 Diff 后确认 · 仅开发期 · Owner 视觉验收保持未验证</span></footer>
+    </main>
+    <script type="module" src="/__cmstudio/workbench.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+[application]
+factory = "reference.main:create_app"
+seed = "reference.seed:seed_data"
+account = "reference.accounts:create_account"
+
+[boundaries]
+framework = ["packages/cmstack", "packages/cmvue", "packages/sdk"]
+application = ["apps/reference/api", "apps/reference/web/src/pages"]
+generated = ["contracts/openapi.json", "apps/reference/web/src/generated"]
+design = ["apps/reference/design"]
+external_design_read_only = ["docs/p0-b-cmvue-design"]
+
+[frontend]
+source = "apps/reference/web/src"
+dist = "apps/reference/web/dist"
+routes = "apps/reference/web/src/generated/routes.ts"
+
+[contracts]
+openapi = "contracts/openapi.json"
+typescript = "apps/reference/web/src/generated/schema.d.ts"
+
+[components]
+packages = ["packages/cmvue/package.json"]
+
+[benchmark]
+linux = "tools.bench.linux:main"
+
+[modules]
+enabled = ["auth", "items"]
+manifests = ["apps/reference/modules/auth.json", "apps/reference/modules/items.json"]
+
+[build]
+python_projects = [".", "apps/reference/api"]

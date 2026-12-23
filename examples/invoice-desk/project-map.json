@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "application": {
+    "factory": "app.main:create_app",
+    "account": "cmstack.auth.accounts:create_account"
+  },
+  "boundaries": {
+    "application": [
+      "src/app",
+      "web/src/modules",
+      "migrations",
+      "modules"
+    ],
+    "generated": [
+      "contracts",
+      "web/src/generated",
+      "project-map.json",
+      ".cmstack"
+    ],
+    "framework": [
+      "vendor"
+    ]
+  },
+  "modules": [
+    {
+      "schema_version": 1,
+      "id": "auth",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {},
+      "router": "cmstack.auth.router",
+      "models": [
+        "cmstack.auth.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {},
+      "operations": {},
+      "frontend": [],
+      "migrations": [],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "invoices",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "app.modules.invoices.router",
+      "models": [
+        "app.modules.invoices.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "invoices.read": [
+          "user",
+          "admin"
+        ],
+        "invoices.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "invoices_list": "invoices.read",
+        "invoices_get": "invoices.read",
+        "invoices_create": "invoices.write",
+        "invoices_update": "invoices.write",
+        "invoices_delete": "invoices.write"
+      },
+      "frontend": [
+        {
+          "path": "/invoices",
+          "name": "invoices",
+          "component": "modules/invoices/InvoicesView.vue",
+          "permission": "invoices.read",
+          "label": "Invoices",
+          "order": 0
+        }
+      ],
+      "migrations": [
+        "src/app/modules/invoices/migrations"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    }
+  ],
+  "enabled_modules": [
+    "auth",
+    "invoices"
+  ],
+  "operations": [
+    {
+      "id": "auth_login",
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "id": "auth_logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "id": "auth_session",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "id": "invoices_list",
+      "method": "GET",
+      "path": "/api/v1/invoices"
+    },
+    {
+      "id": "invoices_create",
+      "method": "POST",
+      "path": "/api/v1/invoices"
+    },
+    {
+      "id": "invoices_delete",
+      "method": "DELETE",
+      "path": "/api/v1/invoices/{record_id}"
+    },
+    {
+      "id": "invoices_get",
+      "method": "GET",
+      "path": "/api/v1/invoices/{record_id}"
+    },
+    {
+      "id": "invoices_update",
+      "method": "PATCH",
+      "path": "/api/v1/invoices/{record_id}"
+    },
+    {
+      "id": "health_live",
+      "method": "GET",
+      "path": "/health/live"
+    },
+    {
+      "id": "health_ready",
+      "method": "GET",
+      "path": "/health/ready"
+    }
+  ],
+  "checks": [
+    "cmstack doctor",
+    "cmstack contracts --check --sdk",
+    "pytest",
+    "cmstack build"
+  ]
+}

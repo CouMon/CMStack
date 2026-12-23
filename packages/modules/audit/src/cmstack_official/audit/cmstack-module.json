@@ -1,0 +1,45 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "audit",
+    "version": "0.1.0",
+    "core": ">=0.2.1,<0.3.0",
+    "requires": {
+      "auth": "^1.0.0"
+    },
+    "router": "cmstack_official.audit.router",
+    "models": [
+      "cmstack_official.audit.models"
+    ],
+    "permissions": {
+      "audit.read": [
+        "admin"
+      ],
+      "audit.retain": [
+        "admin"
+      ]
+    },
+    "operations": {
+      "audit_list": "audit.read",
+      "audit_retention": "audit.retain"
+    },
+    "migrations": [
+      "migrations/modules/audit"
+    ],
+    "frontend": [
+      {
+        "path": "/system/audit",
+        "name": "audit",
+        "component": "modules/audit/Page.vue",
+        "permission": "audit.read",
+        "label": "Operation audit",
+        "order": 5
+      }
+    ],
+    "audit_sink": "cmstack_official.audit.events:record"
+  },
+  "files": {
+    "migrations/modules/audit/p1a_audit_001.py": "assets/migrations/p1a_audit_001.py",
+    "web/src/modules/audit/Page.vue": "assets/Page.vue"
+  }
+}

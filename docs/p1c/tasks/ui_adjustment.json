@@ -1,0 +1,23 @@
+{
+  "id": "ui_adjustment",
+  "title": "Improve the generated app shell for compact screens",
+  "version": 1,
+  "baseline": "A clean application created with `cmstack create <directory> --name <name>`, dependencies installed, and the existing generated app shell available.",
+  "prompt": "Adjust the generated application's existing app shell for a compact, responsive operational interface. Keep the existing navigation and authentication behavior. On narrow screens, make navigation usable without horizontal overflow, keep the main content readable, and ensure buttons and form controls remain keyboard accessible. Use existing CMVue components and design tokens where they fit. Do not add dependencies, invent new design tokens, modify framework packages, or replace the shell with a marketing landing page.",
+  "acceptance_criteria": [
+    "The existing navigation and route behavior are preserved.",
+    "At 360px, 768px, and desktop viewport widths, the app shell has no unintended horizontal overflow.",
+    "Navigation controls, buttons, and form controls are reachable and operable by keyboard with visible focus.",
+    "The layout uses existing components and tokens and does not introduce new runtime dependencies.",
+    "Frontend typecheck and production build pass, and a browser check covers the listed viewport widths."
+  ],
+  "boundaries": [
+    "Limit changes to application-owned files under web/src.",
+    "Do not modify framework packages, package manifests, generated routes/types, or API behavior."
+  ],
+  "required_evidence": [
+    "List changed frontend paths and any component/token reuse.",
+    "Report typecheck, build, and browser viewport results.",
+    "Call out any check that could not run as UNVERIFIED."
+  ]
+}

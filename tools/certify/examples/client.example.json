@@ -1,0 +1,6 @@
+{
+  "ssh_host": "cmstack-benchmark",
+  "remote_root": "/opt/cmstack-linux-certification-r1",
+  "remote_python": "/usr/bin/python3",
+  "expected_host": "192.0.2.10"
+}

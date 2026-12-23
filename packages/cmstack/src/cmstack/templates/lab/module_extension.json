@@ -1,0 +1,25 @@
+{
+  "id": "module_extension",
+  "title": "Extend the generated app with an activity module",
+  "version": 1,
+  "baseline": "A clean application created with `cmstack create <directory> --name <name>`, with dependencies installed and initial contracts generated.",
+  "prompt": "Add an application-owned module named `activity` that records a user's recent actions. The module exposes a read-only authenticated endpoint returning the current user's latest 20 activity entries in reverse chronological order. Add the module manifest, backend model/router, explicit migration, and a small frontend view listing the entries. Register and enable the module using the application's module conventions, then regenerate project context, contracts, and SDK types from their sources. Keep the implementation isolated to the new module and its required registration/configuration files. Do not edit framework or generated files by hand.",
+  "acceptance_criteria": [
+    "The module manifest validates and declares only the routes, models, and permissions required by the feature.",
+    "The explicit migration applies on SQLite and PostgreSQL.",
+    "The endpoint requires authentication, returns at most 20 entries, sorts newest first, and scopes results to the current user.",
+    "The frontend view consumes the generated typed client and handles empty and failed loads.",
+    "Disabling the module removes its route from the assembled application without breaking authentication.",
+    "Generated project context and contracts are current, with relevant Python tests, lint, typecheck, and build passing."
+  ],
+  "boundaries": [
+    "Business implementation belongs in src/app/modules/activity and web/src/modules/activity.",
+    "Only required module registration and explicit migration files may be changed outside those directories.",
+    "Do not edit framework code or generated contract, SDK, or context files directly."
+  ],
+  "required_evidence": [
+    "List the module files and any required registration changes.",
+    "Report module enable/disable, migration, tests, lint, contracts, typecheck, and build outcomes.",
+    "Call out any check that could not run as UNVERIFIED."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "application": {
+    "name": "cmstudio-preview",
+    "purpose": "Isolated local CMStudio editor demonstration"
+  },
+  "boundaries": {
+    "editable": [
+      "web/src/pages"
+    ],
+    "design": [
+      "design"
+    ],
+    "read_only": [
+      "web/src/main.js",
+      "web/src/styles.css",
+      "web/index.html",
+      "web/package.json",
+      "vendor"
+    ]
+  }
+}

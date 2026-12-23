@@ -1,0 +1,17 @@
+.venv/
+.tools/
+.local/
+.cmstack/context-index.json
+node_modules/
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-*
+.env
+test-results/
+playwright-report/
+reports/raw/

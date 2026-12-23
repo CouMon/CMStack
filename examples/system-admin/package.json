@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "cmstack-system-admin",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "sdk": "openapi-typescript contracts/openapi.json -o web/src/generated/schema.d.ts",
+    "typecheck": "pnpm --dir web typecheck",
+    "build": "pnpm --dir web build"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0"
+  }
+}

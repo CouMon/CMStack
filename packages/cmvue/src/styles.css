@@ -1,0 +1,51 @@
+.cm-button {
+  min-height: var(--cm-control-height);
+  border: 1px solid var(--cm-border);
+  border-radius: var(--cm-radius);
+  padding: 0.5rem 0.9rem;
+  background: var(--cm-surface);
+  color: var(--cm-text);
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+}
+.cm-button[data-variant='primary'] {
+  background: var(--cm-accent);
+  border-color: var(--cm-accent);
+  color: var(--cm-on-accent);
+}
+.cm-button[data-variant='danger'] {
+  color: var(--cm-danger);
+}
+.cm-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid var(--cm-focus);
+  outline-offset: 3px;
+}
+.cm-field {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 1rem;
+}
+.cm-field label {
+  font-weight: 600;
+}
+input,
+textarea,
+select {
+  box-sizing: border-box;
+  padding: 0.65rem;
+  border: 1px solid var(--cm-border);
+  border-radius: var(--cm-radius);
+  color: var(--cm-text);
+  background: var(--cm-surface);
+  font: inherit;
+  min-height: var(--cm-control-height);
+}
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "application": {
+    "factory": "app.main:create_app",
+    "account": "cmstack.auth.accounts:create_account"
+  },
+  "boundaries": {
+    "application": [
+      "src/app",
+      "web/src/modules",
+      "migrations",
+      "modules"
+    ],
+    "generated": [
+      "contracts",
+      "web/src/generated",
+      "project-map.json",
+      ".cmstack"
+    ],
+    "framework": [
+      "vendor"
+    ]
+  },
+  "modules": [
+    {
+      "schema_version": 1,
+      "id": "auth",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {},
+      "router": "cmstack.auth.router",
+      "models": [
+        "cmstack.auth.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {},
+      "operations": {},
+      "frontend": [],
+      "migrations": []
+    },
+    {
+      "schema_version": 1,
+      "id": "inventory",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "app.modules.inventory.router",
+      "models": [
+        "app.modules.inventory.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "inventory.read": [
+          "user",
+          "admin"
+        ],
+        "inventory.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "inventory_list": "inventory.read",
+        "inventory_get": "inventory.read",
+        "inventory_create": "inventory.write",
+        "inventory_update": "inventory.write",
+        "inventory_delete": "inventory.write"
+      },
+      "frontend": [
+        {
+          "path": "/inventory",
+          "name": "inventory",
+          "component": "modules/inventory/Inventory.vue",
+          "permission": "inventory.read"
+        }
+      ],
+      "migrations": [
+        "src/app/modules/inventory/migrations"
+      ]
+    }
+  ],
+  "enabled_modules": [
+    "auth",
+    "inventory"
+  ],
+  "operations": [
+    {
+      "id": "auth_login",
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "id": "auth_logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "id": "auth_session",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "id": "inventory_list",
+      "method": "GET",
+      "path": "/api/v1/inventory"
+    },
+    {
+      "id": "inventory_create",
+      "method": "POST",
+      "path": "/api/v1/inventory"
+    },
+    {
+      "id": "inventory_delete",
+      "method": "DELETE",
+      "path": "/api/v1/inventory/{item_id}"
+    },
+    {
+      "id": "inventory_get",
+      "method": "GET",
+      "path": "/api/v1/inventory/{item_id}"
+    },
+    {
+      "id": "inventory_update",
+      "method": "PATCH",
+      "path": "/api/v1/inventory/{item_id}"
+    },
+    {
+      "id": "health_live",
+      "method": "GET",
+      "path": "/health/live"
+    },
+    {
+      "id": "health_ready",
+      "method": "GET",
+      "path": "/health/ready"
+    }
+  ],
+  "checks": [
+    "cmstack doctor",
+    "cmstack contracts --check --sdk",
+    "pytest",
+    "cmstack build"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "ai",
+  "version": "0.1.0",
+  "core": ">=0.2.2,<0.3.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "cmstack_official.ai.router",
+  "independent_transactions": [
+    "ai_call"
+  ],
+  "models": [
+    "cmstack_official.ai.models"
+  ],
+  "permissions": {
+    "ai.read": [
+      "admin"
+    ],
+    "ai.call": [
+      "admin"
+    ],
+    "ai.manage": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "ai_providers": "ai.manage",
+    "ai_provider_create": "ai.manage",
+    "ai_provider_update": "ai.manage",
+    "ai_models": "ai.read",
+    "ai_model_create": "ai.manage",
+    "ai_model_update": "ai.manage",
+    "ai_call": "ai.call",
+    "ai_calls": "ai.read",
+    "ai_budget": "ai.manage"
+  },
+  "migrations": [
+    "migrations/modules/ai"
+  ],
+  "frontend": [
+    {
+      "path": "/automation/ai",
+      "name": "ai",
+      "component": "modules/ai/Page.vue",
+      "permission": "ai.read",
+      "label": "AI providers",
+      "order": 13
+    }
+  ]
+}

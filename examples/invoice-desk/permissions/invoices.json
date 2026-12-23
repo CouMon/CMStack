@@ -1,0 +1,4 @@
+{
+  "invoices.read": ["user", "admin"],
+  "invoices.write": ["admin"]
+}

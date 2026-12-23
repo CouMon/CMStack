@@ -1,0 +1,4 @@
+packages:
+  - web
+overrides:
+  '@tanstack/vue-virtual': '3.13.58'

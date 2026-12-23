@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "dictionaries",
+    "version": "0.1.0",
+    "core": ">=0.2.1,<0.3.0",
+    "requires": {
+      "auth": "^1.0.0"
+    },
+    "router": "cmstack_official.dictionaries.router",
+    "models": [
+      "cmstack_official.dictionaries.models"
+    ],
+    "permissions": {
+      "dictionaries.read": [
+        "user",
+        "admin"
+      ],
+      "dictionaries.write": [
+        "admin"
+      ]
+    },
+    "operations": {
+      "dictionaries_categories": "dictionaries.read",
+      "dictionaries_create_category": "dictionaries.write",
+      "dictionaries_update_category": "dictionaries.write",
+      "dictionaries_entries": "dictionaries.read",
+      "dictionaries_create_entry": "dictionaries.write",
+      "dictionaries_update_entry": "dictionaries.write"
+    },
+    "migrations": [
+      "migrations/modules/dictionaries"
+    ],
+    "frontend": [
+      {
+        "path": "/system/dictionaries",
+        "name": "dictionaries",
+        "component": "modules/dictionaries/Page.vue",
+        "permission": "dictionaries.read",
+        "label": "Data dictionaries",
+        "order": 4
+      }
+    ]
+  },
+  "files": {
+    "migrations/modules/dictionaries/p1a_dictionaries_002.py": "assets/migrations/p1a_dictionaries_002.py",
+    "migrations/modules/dictionaries/p1a_dictionaries_001.py": "assets/migrations/p1a_dictionaries_001.py",
+    "web/src/modules/dictionaries/Page.vue": "assets/Page.vue"
+  }
+}

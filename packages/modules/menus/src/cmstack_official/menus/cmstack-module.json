@@ -1,0 +1,41 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "menus",
+    "version": "0.1.0",
+    "core": ">=0.2.1,<0.3.0",
+    "requires": {
+      "auth": "^1.0.0"
+    },
+    "router": "cmstack_official.menus.router",
+    "models": [
+      "cmstack_official.menus.models"
+    ],
+    "permissions": {
+      "menus.manage": [
+        "admin"
+      ]
+    },
+    "operations": {
+      "menus_manage_list": "menus.manage",
+      "menus_update": "menus.manage"
+    },
+    "migrations": [
+      "migrations/modules/menus"
+    ],
+    "frontend": [
+      {
+        "path": "/system/menus",
+        "name": "menus",
+        "component": "modules/menus/Page.vue",
+        "permission": "menus.manage",
+        "label": "Menus",
+        "order": 2
+      }
+    ]
+  },
+  "files": {
+    "migrations/modules/menus/p1a_menus_001.py": "assets/migrations/p1a_menus_001.py",
+    "web/src/modules/menus/Page.vue": "assets/Page.vue"
+  }
+}

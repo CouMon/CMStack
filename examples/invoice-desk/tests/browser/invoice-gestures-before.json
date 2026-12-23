@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "snapshot": {
+    "files": {
+      "tests/browser/invoices.spec.ts": "66ca2d2de5c97367913b498d9eefc9ac2735ec3d896cf4209c173ed2e3f61f97"
+    }
+  }
+}

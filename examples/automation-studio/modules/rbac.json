@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "rbac",
+  "version": "0.1.0",
+  "core": ">=0.2.1,<0.3.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "cmstack_official.rbac.router",
+  "models": [
+    "cmstack_official.rbac.models"
+  ],
+  "databases": [
+    "sqlite",
+    "postgresql"
+  ],
+  "permissions": {
+    "rbac.read": [
+      "admin"
+    ],
+    "rbac.manage": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "rbac_permissions": "rbac.read",
+    "rbac_roles": "rbac.read",
+    "rbac_create_role": "rbac.manage",
+    "rbac_update_role": "rbac.manage",
+    "rbac_role_permissions": "rbac.read",
+    "rbac_assign_permissions": "rbac.manage",
+    "rbac_user_roles": "rbac.read",
+    "rbac_assign_roles": "rbac.manage"
+  },
+  "frontend": [
+    {
+      "path": "/system/rbac",
+      "name": "rbac",
+      "component": "modules/rbac/Page.vue",
+      "permission": "rbac.read",
+      "label": "Roles and permissions",
+      "order": 1
+    }
+  ],
+  "migrations": [
+    "migrations/modules/rbac"
+  ],
+  "permission_resolver": "cmstack_official.rbac.permissions:resolve",
+  "audit_sink": null,
+  "streaming_bodies": {},
+  "task_handlers": {}
+}

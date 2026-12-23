@@ -1,0 +1,4 @@
+packages:
+  - packages/cmvue
+  - packages/sdk
+  - apps/reference/web

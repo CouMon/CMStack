@@ -1,0 +1,23 @@
+{
+  "name": "cmstack-system-admin-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "vue-router": "4.6.4",
+    "@cmvue/ui": "file:../vendor/cmvue-ui-0.2.10.tgz",
+    "@cmstack/sdk": "file:../vendor/cmstack-sdk-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "vite": "8.4.1",
+    "@vitejs/plugin-vue": "6.1.1",
+    "vue-tsc": "3.4.1",
+    "typescript": "5.9.3"
+  }
+}

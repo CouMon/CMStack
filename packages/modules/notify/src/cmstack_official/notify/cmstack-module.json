@@ -1,0 +1,64 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "notify",
+    "version": "0.1.0",
+    "core": ">=0.2.2,<0.3.0",
+    "requires": {
+      "auth": "^1.0.0",
+      "tasks": "^0.1.0"
+    },
+    "router": "cmstack_official.notify.router",
+    "models": [
+      "cmstack_official.notify.models"
+    ],
+    "permissions": {
+      "notify.read": [
+        "admin"
+      ],
+      "notify.write": [
+        "admin"
+      ],
+      "notify.send": [
+        "admin"
+      ],
+      "notify.manage": [
+        "admin"
+      ]
+    },
+    "operations": {
+      "notify_list": "notify.read",
+      "notify_read": "notify.read",
+      "notify_create": "notify.write",
+      "notify_channels": "notify.manage",
+      "notify_channel_create": "notify.manage",
+      "notify_channel_enable": "notify.manage",
+      "notify_channel_disable": "notify.manage",
+      "notify_send": "notify.send",
+      "notify_deliveries": "notify.send"
+    },
+    "migrations": [
+      "migrations/modules/notify"
+    ],
+    "frontend": [
+      {
+        "path": "/automation/notify",
+        "name": "notify",
+        "component": "modules/notify/Page.vue",
+        "permission": "notify.read",
+        "label": "Notifications",
+        "order": 12
+      }
+    ],
+    "task_handlers": {
+      "notify.deliver": {
+        "entry": "cmstack_official.notify.sender:deliver",
+        "permission": "notify.send"
+      }
+    }
+  },
+  "files": {
+    "migrations/modules/notify/p1b_notify_001.py": "assets/migrations/p1b_notify_001.py",
+    "web/src/modules/notify/Page.vue": "assets/Page.vue"
+  }
+}

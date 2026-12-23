@@ -1,0 +1,6 @@
+{
+  "_note": "Temporary functional baseline; not the Antigravity design delivery.",
+  "background": "#f5f6f7", "surface": "#ffffff", "text": "#20262d", "muted": "#505b66",
+  "border": "#a9b2bc", "accent": "#24588a", "on-accent": "#ffffff", "danger": "#a11b28",
+  "focus": "#1567aa", "radius": "6px", "control-height": "44px"
+}

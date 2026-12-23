@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "audit",
+  "version": "0.1.0",
+  "core": ">=0.2.1,<0.3.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "cmstack_official.audit.router",
+  "models": [
+    "cmstack_official.audit.models"
+  ],
+  "databases": [
+    "sqlite",
+    "postgresql"
+  ],
+  "permissions": {
+    "audit.read": [
+      "admin"
+    ],
+    "audit.retain": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "audit_list": "audit.read",
+    "audit_retention": "audit.retain"
+  },
+  "frontend": [
+    {
+      "path": "/system/audit",
+      "name": "audit",
+      "component": "modules/audit/Page.vue",
+      "permission": "audit.read",
+      "label": "Operation audit",
+      "order": 5
+    }
+  ],
+  "migrations": [
+    "migrations/modules/audit"
+  ],
+  "permission_resolver": null,
+  "audit_sink": "cmstack_official.audit.events:record",
+  "streaming_bodies": {},
+  "task_handlers": {}
+}

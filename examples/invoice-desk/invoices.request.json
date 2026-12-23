@@ -1,0 +1,11 @@
+{
+  "id": "invoices",
+  "title": "Invoices",
+  "fields": [
+    {"name": "number", "label": "Invoice number", "type": "string", "max_length": 32},
+    {"name": "customer", "label": "Customer", "type": "string", "max_length": 96},
+    {"name": "amount_cents", "label": "Amount in cents", "type": "integer"},
+    {"name": "paid", "label": "Paid", "type": "boolean"},
+    {"name": "memo", "label": "Memo", "type": "string", "required": false, "max_length": 240}
+  ]
+}

@@ -1,0 +1,12 @@
+.venv/
+.local/
+.tools/
+.cmstack/context-index.json
+node_modules/
+web/dist/
+dist/
+build/
+__pycache__/
+*.egg-info/
+.env
+*.db*

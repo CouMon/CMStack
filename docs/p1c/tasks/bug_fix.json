@@ -1,0 +1,23 @@
+{
+  "id": "bug_fix",
+  "title": "Fix an owner-isolation regression from the supplied issue fixture",
+  "version": 1,
+  "baseline": "A clean generated application plus a supplied issue fixture that introduces a reproducible cross-owner read regression and includes a failing regression test. The fixture must be applied identically to every trial arm.",
+  "prompt": "Use the supplied issue fixture to reproduce and fix the owner-isolation regression in the affected application endpoint. Keep the correction limited to the application-owned business code and regression tests that are needed. Preserve the API contract and genuine HTTP status codes. Do not change framework authorization behavior or unrelated business logic. If the fixture or its failing reproduction test is missing, stop and mark the trial unscorable instead of inventing a defect.",
+  "acceptance_criteria": [
+    "The supplied reproduction fails before the fix and passes after the fix.",
+    "An authenticated user cannot read or mutate another user's resource, including by guessing its identifier.",
+    "The fix preserves the existing API contract and returns the expected 404 or authorization response for inaccessible data.",
+    "Relevant Python tests and lint pass, and generated contracts remain current without hand edits.",
+    "A missing or non-reproducible fixture is reported as UNVERIFIED, not as a successful repair."
+  ],
+  "boundaries": [
+    "Modify only application-owned business code and focused regression tests required for the fix.",
+    "Do not change framework authorization, generated files, unrelated routes, or database schemas unless the supplied issue explicitly demonstrates that the schema causes the regression."
+  ],
+  "required_evidence": [
+    "Record the supplied fixture identity and the before-fix reproduction result.",
+    "List changed paths and report the regression test, broader relevant tests, lint, and contract check outcomes.",
+    "Call out any missing fixture or unavailable check as UNVERIFIED."
+  ]
+}

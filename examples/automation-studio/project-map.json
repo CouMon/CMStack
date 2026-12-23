@@ -1,0 +1,927 @@
+{
+  "schema_version": 1,
+  "application": {
+    "factory": "app.main:create_app",
+    "account": "cmstack.auth.accounts:create_account"
+  },
+  "boundaries": {
+    "application": [
+      "src/app",
+      "web/src/modules",
+      "migrations",
+      "modules"
+    ],
+    "generated": [
+      "contracts",
+      "web/src/generated",
+      "project-map.json",
+      ".cmstack"
+    ],
+    "framework": [
+      "vendor"
+    ]
+  },
+  "modules": [
+    {
+      "schema_version": 1,
+      "id": "auth",
+      "version": "1.0.0",
+      "core": ">=0.2.0,<0.3.0",
+      "requires": {},
+      "router": "cmstack.auth.router",
+      "models": [
+        "cmstack.auth.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {},
+      "operations": {},
+      "frontend": [],
+      "migrations": [],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "users",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.users.router",
+      "models": [
+        "cmstack_official.users.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "users.read": [
+          "admin"
+        ],
+        "users.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "users_list": "users.read",
+        "users_create": "users.write",
+        "users_update": "users.write",
+        "users_reset_password": "users.write",
+        "users_revoke_sessions": "users.write"
+      },
+      "frontend": [
+        {
+          "path": "/system/users",
+          "name": "users",
+          "component": "modules/users/Page.vue",
+          "permission": "users.read",
+          "label": "Users",
+          "order": 0
+        }
+      ],
+      "migrations": [
+        "migrations/modules/users"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "rbac",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.rbac.router",
+      "models": [
+        "cmstack_official.rbac.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "rbac.read": [
+          "admin"
+        ],
+        "rbac.manage": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "rbac_permissions": "rbac.read",
+        "rbac_roles": "rbac.read",
+        "rbac_create_role": "rbac.manage",
+        "rbac_update_role": "rbac.manage",
+        "rbac_role_permissions": "rbac.read",
+        "rbac_assign_permissions": "rbac.manage",
+        "rbac_user_roles": "rbac.read",
+        "rbac_assign_roles": "rbac.manage"
+      },
+      "frontend": [
+        {
+          "path": "/system/rbac",
+          "name": "rbac",
+          "component": "modules/rbac/Page.vue",
+          "permission": "rbac.read",
+          "label": "Roles and permissions",
+          "order": 1
+        }
+      ],
+      "migrations": [
+        "migrations/modules/rbac"
+      ],
+      "permission_resolver": "cmstack_official.rbac.permissions:resolve",
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "menus",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.menus.router",
+      "models": [
+        "cmstack_official.menus.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "menus.manage": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "menus_manage_list": "menus.manage",
+        "menus_update": "menus.manage"
+      },
+      "frontend": [
+        {
+          "path": "/system/menus",
+          "name": "menus",
+          "component": "modules/menus/Page.vue",
+          "permission": "menus.manage",
+          "label": "Menus",
+          "order": 2
+        }
+      ],
+      "migrations": [
+        "migrations/modules/menus"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "configuration",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.configuration.router",
+      "models": [
+        "cmstack_official.configuration.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "configuration.read": [
+          "admin"
+        ],
+        "configuration.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "configuration_list": "configuration.read",
+        "configuration_create": "configuration.write",
+        "configuration_update": "configuration.write",
+        "configuration_reset": "configuration.write"
+      },
+      "frontend": [
+        {
+          "path": "/system/configuration",
+          "name": "configuration",
+          "component": "modules/configuration/Page.vue",
+          "permission": "configuration.read",
+          "label": "System configuration",
+          "order": 3
+        }
+      ],
+      "migrations": [
+        "migrations/modules/configuration"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "dictionaries",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.dictionaries.router",
+      "models": [
+        "cmstack_official.dictionaries.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "dictionaries.read": [
+          "user",
+          "admin"
+        ],
+        "dictionaries.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "dictionaries_categories": "dictionaries.read",
+        "dictionaries_create_category": "dictionaries.write",
+        "dictionaries_update_category": "dictionaries.write",
+        "dictionaries_entries": "dictionaries.read",
+        "dictionaries_create_entry": "dictionaries.write",
+        "dictionaries_update_entry": "dictionaries.write"
+      },
+      "frontend": [
+        {
+          "path": "/system/dictionaries",
+          "name": "dictionaries",
+          "component": "modules/dictionaries/Page.vue",
+          "permission": "dictionaries.read",
+          "label": "Data dictionaries",
+          "order": 4
+        }
+      ],
+      "migrations": [
+        "migrations/modules/dictionaries"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "audit",
+      "version": "0.1.0",
+      "core": ">=0.2.1,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.audit.router",
+      "models": [
+        "cmstack_official.audit.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "audit.read": [
+          "admin"
+        ],
+        "audit.retain": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "audit_list": "audit.read",
+        "audit_retention": "audit.retain"
+      },
+      "frontend": [
+        {
+          "path": "/system/audit",
+          "name": "audit",
+          "component": "modules/audit/Page.vue",
+          "permission": "audit.read",
+          "label": "Operation audit",
+          "order": 5
+        }
+      ],
+      "migrations": [
+        "migrations/modules/audit"
+      ],
+      "permission_resolver": null,
+      "audit_sink": "cmstack_official.audit.events:record",
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "tasks",
+      "version": "0.1.0",
+      "core": ">=0.2.2,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.tasks.router",
+      "models": [
+        "cmstack_official.tasks.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "tasks.read": [
+          "admin"
+        ],
+        "tasks.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "tasks_list": "tasks.read",
+        "tasks_get": "tasks.read",
+        "tasks_handlers": "tasks.read",
+        "tasks_create": "tasks.write",
+        "tasks_cancel": "tasks.write",
+        "tasks_schedules": "tasks.read",
+        "tasks_schedule_create": "tasks.write",
+        "tasks_schedule_disable": "tasks.write",
+        "tasks_workers": "tasks.read"
+      },
+      "frontend": [
+        {
+          "path": "/automation/tasks",
+          "name": "tasks",
+          "component": "modules/tasks/Page.vue",
+          "permission": "tasks.read",
+          "label": "Persistent tasks",
+          "order": 11
+        }
+      ],
+      "migrations": [
+        "migrations/modules/tasks"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "files",
+      "version": "0.1.0",
+      "core": ">=0.2.2,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.files.router",
+      "models": [
+        "cmstack_official.files.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "files.read": [
+          "admin"
+        ],
+        "files.write": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "files_list": "files.read",
+        "files_metadata": "files.read",
+        "files_download": "files.read",
+        "files_upload": "files.write",
+        "files_delete": "files.write"
+      },
+      "frontend": [
+        {
+          "path": "/automation/files",
+          "name": "files",
+          "component": "modules/files/Page.vue",
+          "permission": "files.read",
+          "label": "Files",
+          "order": 10
+        }
+      ],
+      "migrations": [
+        "migrations/modules/files"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {
+        "files_upload": 10485760
+      },
+      "independent_transactions": [],
+      "task_handlers": {}
+    },
+    {
+      "schema_version": 1,
+      "id": "notify",
+      "version": "0.1.0",
+      "core": ">=0.2.2,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0",
+        "tasks": "^0.1.0"
+      },
+      "router": "cmstack_official.notify.router",
+      "models": [
+        "cmstack_official.notify.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "notify.read": [
+          "admin"
+        ],
+        "notify.write": [
+          "admin"
+        ],
+        "notify.send": [
+          "admin"
+        ],
+        "notify.manage": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "notify_list": "notify.read",
+        "notify_read": "notify.read",
+        "notify_create": "notify.write",
+        "notify_channels": "notify.manage",
+        "notify_channel_create": "notify.manage",
+        "notify_channel_enable": "notify.manage",
+        "notify_channel_disable": "notify.manage",
+        "notify_send": "notify.send",
+        "notify_deliveries": "notify.send"
+      },
+      "frontend": [
+        {
+          "path": "/automation/notify",
+          "name": "notify",
+          "component": "modules/notify/Page.vue",
+          "permission": "notify.read",
+          "label": "Notifications",
+          "order": 12
+        }
+      ],
+      "migrations": [
+        "migrations/modules/notify"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [],
+      "task_handlers": {
+        "notify.deliver": {
+          "entry": "cmstack_official.notify.sender:deliver",
+          "permission": "notify.send"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "ai",
+      "version": "0.1.0",
+      "core": ">=0.2.2,<0.3.0",
+      "requires": {
+        "auth": "^1.0.0"
+      },
+      "router": "cmstack_official.ai.router",
+      "models": [
+        "cmstack_official.ai.models"
+      ],
+      "databases": [
+        "sqlite",
+        "postgresql"
+      ],
+      "permissions": {
+        "ai.read": [
+          "admin"
+        ],
+        "ai.call": [
+          "admin"
+        ],
+        "ai.manage": [
+          "admin"
+        ]
+      },
+      "operations": {
+        "ai_providers": "ai.manage",
+        "ai_provider_create": "ai.manage",
+        "ai_provider_update": "ai.manage",
+        "ai_models": "ai.read",
+        "ai_model_create": "ai.manage",
+        "ai_model_update": "ai.manage",
+        "ai_call": "ai.call",
+        "ai_calls": "ai.read",
+        "ai_budget": "ai.manage"
+      },
+      "frontend": [
+        {
+          "path": "/automation/ai",
+          "name": "ai",
+          "component": "modules/ai/Page.vue",
+          "permission": "ai.read",
+          "label": "AI providers",
+          "order": 13
+        }
+      ],
+      "migrations": [
+        "migrations/modules/ai"
+      ],
+      "permission_resolver": null,
+      "audit_sink": null,
+      "streaming_bodies": {},
+      "independent_transactions": [
+        "ai_call"
+      ],
+      "task_handlers": {}
+    }
+  ],
+  "enabled_modules": [
+    "auth",
+    "users",
+    "rbac",
+    "menus",
+    "configuration",
+    "dictionaries",
+    "audit",
+    "tasks",
+    "files",
+    "notify",
+    "ai"
+  ],
+  "operations": [
+    {
+      "id": "auth_login",
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "id": "auth_logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "id": "auth_session",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "id": "ai_calls",
+      "method": "GET",
+      "path": "/api/v1/automation/ai/calls"
+    },
+    {
+      "id": "ai_call",
+      "method": "POST",
+      "path": "/api/v1/automation/ai/calls"
+    },
+    {
+      "id": "ai_models",
+      "method": "GET",
+      "path": "/api/v1/automation/ai/models"
+    },
+    {
+      "id": "ai_model_create",
+      "method": "POST",
+      "path": "/api/v1/automation/ai/models"
+    },
+    {
+      "id": "ai_model_update",
+      "method": "PUT",
+      "path": "/api/v1/automation/ai/models/{model_id}"
+    },
+    {
+      "id": "ai_providers",
+      "method": "GET",
+      "path": "/api/v1/automation/ai/providers"
+    },
+    {
+      "id": "ai_provider_create",
+      "method": "POST",
+      "path": "/api/v1/automation/ai/providers"
+    },
+    {
+      "id": "ai_provider_update",
+      "method": "PUT",
+      "path": "/api/v1/automation/ai/providers/{provider_id}"
+    },
+    {
+      "id": "ai_budget",
+      "method": "GET",
+      "path": "/api/v1/automation/ai/providers/{provider_id}/budget"
+    },
+    {
+      "id": "files_list",
+      "method": "GET",
+      "path": "/api/v1/automation/files"
+    },
+    {
+      "id": "files_upload",
+      "method": "POST",
+      "path": "/api/v1/automation/files/upload"
+    },
+    {
+      "id": "files_delete",
+      "method": "DELETE",
+      "path": "/api/v1/automation/files/{file_id}"
+    },
+    {
+      "id": "files_metadata",
+      "method": "GET",
+      "path": "/api/v1/automation/files/{file_id}"
+    },
+    {
+      "id": "files_download",
+      "method": "GET",
+      "path": "/api/v1/automation/files/{file_id}/download"
+    },
+    {
+      "id": "notify_channels",
+      "method": "GET",
+      "path": "/api/v1/automation/notify/channels"
+    },
+    {
+      "id": "notify_channel_create",
+      "method": "POST",
+      "path": "/api/v1/automation/notify/channels"
+    },
+    {
+      "id": "notify_channel_disable",
+      "method": "DELETE",
+      "path": "/api/v1/automation/notify/channels/{channel_id}"
+    },
+    {
+      "id": "notify_channel_enable",
+      "method": "POST",
+      "path": "/api/v1/automation/notify/channels/{channel_id}/enable"
+    },
+    {
+      "id": "notify_deliveries",
+      "method": "GET",
+      "path": "/api/v1/automation/notify/deliveries"
+    },
+    {
+      "id": "notify_list",
+      "method": "GET",
+      "path": "/api/v1/automation/notify/messages"
+    },
+    {
+      "id": "notify_create",
+      "method": "POST",
+      "path": "/api/v1/automation/notify/messages"
+    },
+    {
+      "id": "notify_read",
+      "method": "POST",
+      "path": "/api/v1/automation/notify/messages/{message_id}/read"
+    },
+    {
+      "id": "notify_send",
+      "method": "POST",
+      "path": "/api/v1/automation/notify/send"
+    },
+    {
+      "id": "tasks_handlers",
+      "method": "GET",
+      "path": "/api/v1/automation/tasks/handlers"
+    },
+    {
+      "id": "tasks_list",
+      "method": "GET",
+      "path": "/api/v1/automation/tasks/jobs"
+    },
+    {
+      "id": "tasks_create",
+      "method": "POST",
+      "path": "/api/v1/automation/tasks/jobs"
+    },
+    {
+      "id": "tasks_get",
+      "method": "GET",
+      "path": "/api/v1/automation/tasks/jobs/{job_id}"
+    },
+    {
+      "id": "tasks_cancel",
+      "method": "POST",
+      "path": "/api/v1/automation/tasks/jobs/{job_id}/cancel"
+    },
+    {
+      "id": "tasks_schedules",
+      "method": "GET",
+      "path": "/api/v1/automation/tasks/schedules"
+    },
+    {
+      "id": "tasks_schedule_create",
+      "method": "POST",
+      "path": "/api/v1/automation/tasks/schedules"
+    },
+    {
+      "id": "tasks_schedule_disable",
+      "method": "DELETE",
+      "path": "/api/v1/automation/tasks/schedules/{schedule_id}"
+    },
+    {
+      "id": "tasks_workers",
+      "method": "GET",
+      "path": "/api/v1/automation/tasks/workers"
+    },
+    {
+      "id": "audit_list",
+      "method": "GET",
+      "path": "/api/v1/system/audit"
+    },
+    {
+      "id": "audit_retention",
+      "method": "POST",
+      "path": "/api/v1/system/audit/retention"
+    },
+    {
+      "id": "configuration_list",
+      "method": "GET",
+      "path": "/api/v1/system/configuration"
+    },
+    {
+      "id": "configuration_create",
+      "method": "POST",
+      "path": "/api/v1/system/configuration"
+    },
+    {
+      "id": "configuration_update",
+      "method": "PUT",
+      "path": "/api/v1/system/configuration/{key}"
+    },
+    {
+      "id": "configuration_reset",
+      "method": "POST",
+      "path": "/api/v1/system/configuration/{key}/reset"
+    },
+    {
+      "id": "dictionaries_categories",
+      "method": "GET",
+      "path": "/api/v1/system/dictionaries/categories"
+    },
+    {
+      "id": "dictionaries_create_category",
+      "method": "POST",
+      "path": "/api/v1/system/dictionaries/categories"
+    },
+    {
+      "id": "dictionaries_update_category",
+      "method": "PUT",
+      "path": "/api/v1/system/dictionaries/categories/{code}"
+    },
+    {
+      "id": "dictionaries_entries",
+      "method": "GET",
+      "path": "/api/v1/system/dictionaries/entries"
+    },
+    {
+      "id": "dictionaries_create_entry",
+      "method": "POST",
+      "path": "/api/v1/system/dictionaries/entries"
+    },
+    {
+      "id": "dictionaries_update_entry",
+      "method": "PUT",
+      "path": "/api/v1/system/dictionaries/entries/{entry_id}"
+    },
+    {
+      "id": "menus_visible",
+      "method": "GET",
+      "path": "/api/v1/system/menus"
+    },
+    {
+      "id": "menus_manage_list",
+      "method": "GET",
+      "path": "/api/v1/system/menus/manage"
+    },
+    {
+      "id": "menus_update",
+      "method": "PUT",
+      "path": "/api/v1/system/menus/{name}"
+    },
+    {
+      "id": "rbac_effective",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/effective"
+    },
+    {
+      "id": "rbac_permissions",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/permissions"
+    },
+    {
+      "id": "rbac_roles",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/roles"
+    },
+    {
+      "id": "rbac_create_role",
+      "method": "POST",
+      "path": "/api/v1/system/rbac/roles"
+    },
+    {
+      "id": "rbac_update_role",
+      "method": "PATCH",
+      "path": "/api/v1/system/rbac/roles/{role_id}"
+    },
+    {
+      "id": "rbac_role_permissions",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/roles/{role_id}/permissions"
+    },
+    {
+      "id": "rbac_assign_permissions",
+      "method": "PUT",
+      "path": "/api/v1/system/rbac/roles/{role_id}/permissions"
+    },
+    {
+      "id": "rbac_user_roles",
+      "method": "GET",
+      "path": "/api/v1/system/rbac/users/{user_id}/roles"
+    },
+    {
+      "id": "rbac_assign_roles",
+      "method": "PUT",
+      "path": "/api/v1/system/rbac/users/{user_id}/roles"
+    },
+    {
+      "id": "users_list",
+      "method": "GET",
+      "path": "/api/v1/system/users"
+    },
+    {
+      "id": "users_create",
+      "method": "POST",
+      "path": "/api/v1/system/users"
+    },
+    {
+      "id": "users_update",
+      "method": "PATCH",
+      "path": "/api/v1/system/users/{user_id}"
+    },
+    {
+      "id": "users_reset_password",
+      "method": "POST",
+      "path": "/api/v1/system/users/{user_id}/reset-password"
+    },
+    {
+      "id": "users_revoke_sessions",
+      "method": "POST",
+      "path": "/api/v1/system/users/{user_id}/revoke-sessions"
+    },
+    {
+      "id": "health_live",
+      "method": "GET",
+      "path": "/health/live"
+    },
+    {
+      "id": "health_ready",
+      "method": "GET",
+      "path": "/health/ready"
+    }
+  ],
+  "checks": [
+    "cmstack doctor",
+    "cmstack contracts --check --sdk",
+    "pytest",
+    "cmstack build"
+  ]
+}

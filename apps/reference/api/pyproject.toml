@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmstack-reference"
+version = "0.2.3"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["cmstack==0.2.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+cmstack = {workspace = true}

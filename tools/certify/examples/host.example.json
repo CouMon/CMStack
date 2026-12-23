@@ -1,0 +1,9 @@
+{
+  "dedicated_to_cmstack_benchmark": false,
+  "contains_production_services": true,
+  "run_user": "cmbench",
+  "bind_address": "192.0.2.10",
+  "public_host": "192.0.2.10",
+  "postgres_bindir": "/usr/lib/postgresql/18/bin",
+  "runtime_variant": "baseline"
+}

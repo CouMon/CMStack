@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-desk"
+version = "0.1.1"
+requires-python = ">=3.11"
+dependencies = ["cmstack==0.2.3"]
+
+
+[project.optional-dependencies]
+dev = ["build>=1.2,<2", "pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,27 @@
+[project]
+name = "automation-studio"
+
+[application]
+factory = "app.main:create_app"
+account = "cmstack.auth.accounts:create_account"
+
+[frontend]
+source = "web/src"
+dist = "web/dist"
+routes = "web/src/generated/routes.ts"
+
+[contracts]
+openapi = "contracts/openapi.json"
+typescript = "web/src/generated/schema.d.ts"
+
+[boundaries]
+application = ["src/app", "web/src/modules", "migrations", "modules"]
+generated = ["contracts", "web/src/generated", "project-map.json", ".cmstack"]
+framework = ["vendor"]
+
+[components]
+packages = ["web/node_modules/@cmvue/ui/package.json"]
+
+[modules]
+enabled = ["auth", "users", "rbac", "menus", "configuration", "dictionaries", "audit", "tasks", "files", "notify", "ai"]
+manifests = ["modules/auth.json", "modules/users.json", "modules/rbac.json", "modules/menus.json", "modules/configuration.json", "modules/dictionaries.json", "modules/audit.json", "modules/tasks.json", "modules/files.json", "modules/notify.json", "modules/ai.json"]

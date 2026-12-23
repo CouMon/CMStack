@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmstack-module-menus"
+version = "0.1.0"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["cmstack>=0.2.1,<0.3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"cmstack_official.menus" = ["cmstack-module.json", "assets/**/*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.pyc", "*.pyo", "**/__pycache__/*"]

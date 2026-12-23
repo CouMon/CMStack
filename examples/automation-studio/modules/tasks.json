@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "tasks",
+  "version": "0.1.0",
+  "core": ">=0.2.2,<0.3.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "cmstack_official.tasks.router",
+  "models": [
+    "cmstack_official.tasks.models"
+  ],
+  "permissions": {
+    "tasks.read": [
+      "admin"
+    ],
+    "tasks.write": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "tasks_list": "tasks.read",
+    "tasks_get": "tasks.read",
+    "tasks_handlers": "tasks.read",
+    "tasks_create": "tasks.write",
+    "tasks_cancel": "tasks.write",
+    "tasks_schedules": "tasks.read",
+    "tasks_schedule_create": "tasks.write",
+    "tasks_schedule_disable": "tasks.write",
+    "tasks_workers": "tasks.read"
+  },
+  "migrations": [
+    "migrations/modules/tasks"
+  ],
+  "frontend": [
+    {
+      "path": "/automation/tasks",
+      "name": "tasks",
+      "component": "modules/tasks/Page.vue",
+      "permission": "tasks.read",
+      "label": "Persistent tasks",
+      "order": 11
+    }
+  ]
+}

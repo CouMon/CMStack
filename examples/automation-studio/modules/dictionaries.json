@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "dictionaries",
+  "version": "0.1.0",
+  "core": ">=0.2.1,<0.3.0",
+  "requires": {
+    "auth": "^1.0.0"
+  },
+  "router": "cmstack_official.dictionaries.router",
+  "models": [
+    "cmstack_official.dictionaries.models"
+  ],
+  "databases": [
+    "sqlite",
+    "postgresql"
+  ],
+  "permissions": {
+    "dictionaries.read": [
+      "user",
+      "admin"
+    ],
+    "dictionaries.write": [
+      "admin"
+    ]
+  },
+  "operations": {
+    "dictionaries_categories": "dictionaries.read",
+    "dictionaries_create_category": "dictionaries.write",
+    "dictionaries_update_category": "dictionaries.write",
+    "dictionaries_entries": "dictionaries.read",
+    "dictionaries_create_entry": "dictionaries.write",
+    "dictionaries_update_entry": "dictionaries.write"
+  },
+  "frontend": [
+    {
+      "path": "/system/dictionaries",
+      "name": "dictionaries",
+      "component": "modules/dictionaries/Page.vue",
+      "permission": "dictionaries.read",
+      "label": "Data dictionaries",
+      "order": 4
+    }
+  ],
+  "migrations": [
+    "migrations/modules/dictionaries"
+  ],
+  "permission_resolver": null,
+  "audit_sink": null,
+  "streaming_bodies": {},
+  "task_handlers": {}
+}

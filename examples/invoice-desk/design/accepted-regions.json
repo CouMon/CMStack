@@ -1,0 +1,12 @@
+{
+  "regions": [
+    {
+      "end_line": 88,
+      "path": "web/src/modules/invoices/InvoicesView.vue",
+      "reason": "Demonstration of a protected application heading",
+      "start_line": 88,
+      "status": "accepted"
+    }
+  ],
+  "schema_version": 1
+}
